@@ -1,0 +1,40 @@
+/* plugins/ui_flatpickr/css/ui_flatpickr.css
+ * Минимальные стили. Основной вид Flatpickr даёт свой CSS
+ * (plugins/ui_flatpickr/lib/flatpickr.min.css).
+ * Здесь — выравнивание, иконка календаря и подсветка фокуса
+ * в стиле Bootstrap 5.3 (в теме Bootstrap уже подключён).
+ */
+
+.ui-flatpickr-wrap {
+    display: inline-block;
+    position: relative;
+    min-width: 220px;          /* ширина под формат 'YYYY-MM-DD HH:MM' */
+}
+
+.ui-flatpickr-wrap .ui-flatpickr-input {
+    width: 100%;
+    min-width: 220px;
+    cursor: pointer;           /* клик открывает календарь */
+
+    /* Иконка календаря фоном инпута.
+     * SVG инлайн через data-URI: без внешних файлов,
+     * без шрифтов, без зависимости от темы.
+     * Цвет #6c757d = --bs-secondary-color в Bootstrap 5. */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5100' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    background-size: 1rem 1rem;
+
+    /* Чтобы текст не наезжал на иконку */
+    padding-right: 2rem;
+}
+
+/* Тёмная тема Flatpickr: иконка светлая */
+.ui-flatpickr-wrap[data-mode="datetime"] .ui-flatpickr-input,
+.ui-flatpickr-wrap[data-mode="date"] .ui-flatpickr-input {
+    /* общие — при желании можно убрать */
+}
+
+.ui-flatpickr-wrap .ui-flatpickr-input:focus {
+    outline: none;             /* Flatpickr сам рисует фокус-рамку */
+}
