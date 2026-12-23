@@ -20,13 +20,13 @@ Lock_members=W
 enable_time=01:radio::1:Enable time picker
 global_mode=02:radio::0:Load on every page (not only edit forms)
 theme=03:select:light,dark:light:Flatpickr theme
+extra_pages=04:textarea:::Extra extensions/pages to load on (one per line: ext | ext:action | ext:a1,a2 | *:action)
 [END_COT_EXT_CONFIG]
-==================== */
 
 /*
  * Метаданные плагина для системы расширений Cotonti.
  * Формат BEGIN_COT_EXT...END_COT_EXT — стандартный,
- * как в примере ui_datetime.setup.php.
+ * Файл: plugins/ui_flatpickr/ui_flatpickr.setup.php
  *
  * Code=ui_flatpickr        — код плагина (папка plugins/ui_flatpickr/)
  * Name                     — отображаемое имя в админке

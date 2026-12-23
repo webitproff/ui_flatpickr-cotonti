@@ -152,11 +152,12 @@ if (!function_exists('cot_selectbox_date_custom')) {
          *   name     — базовое имя для поиска скрытых полей в JS
          *   min-year / max-year — minDate/maxDate Flatpickr
          */
-        $h  = '<div class="ui-flatpickr-wrap"'
-            . ' data-mode="' . ($showTime ? 'datetime' : 'date') . '"'
-            . ' data-name="' . $escName . '"'
-            . ' data-min-year="' . (int)$min_year . '"'
-            . ' data-max-year="' . (int)$max_year . '">';
+		$h  = '<div class="ui-flatpickr-wrap"'
+			. ' data-mode="' . ($showTime ? 'datetime' : 'date') . '"'
+			. ' data-name="' . $escName . '"'
+			. ' data-min-year="' . (int)$min_year . '"'
+			. ' data-max-year="' . (int)$max_year . '"'
+			. ' data-lang="' . htmlspecialchars(Cot::$usr['lang'], ENT_QUOTES, 'UTF-8') . '">';
 
         /* Видимый input, на который инициализируется Flatpickr */
         $h .= '<input type="text" class="form-control ui-flatpickr-input"'

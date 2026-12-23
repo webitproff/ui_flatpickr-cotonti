@@ -14,7 +14,7 @@
     function initFlatpickr(wrap) {
         var input = wrap.querySelector('.ui-flatpickr-input');
         if (!input) return;
-        if (typeof flatpickr === 'undefined') return;   /* CDN не загрузился */
+        if (typeof flatpickr === 'undefined') return;   /* библиотека не загрузилась */
 
         /*
          * Читаем data-* из обёртки, которую сгенерировал PHP-код
@@ -24,6 +24,29 @@
         var baseName   = wrap.dataset.name;
         var minYear    = parseInt(wrap.dataset.minYear, 10) || 0;
         var maxYear    = parseInt(wrap.dataset.maxYear, 10) || 0;
+        var lang       = wrap.dataset.lang || 'en';
+
+        /*
+         * Про локаль.
+         *
+         * Файл lib/l10n/ru.js (он подключается с приоритетом 71, ДО этого
+         * скрипта, приоритет 80) в конце сам делает:
+         *
+         *     fp.l10ns.ru = Russian;
+         *
+         * где fp = window.flatpickr (библиотека уже загружена, приоритет 70).
+         *
+         * То есть flatpickr.l10ns.ru УЖЕ ЗАПОЛНЕН. Нам ничего в l10ns
+         * записывать НЕ НАДО — передаём строку 'ru' в config.locale, и
+         * flatpickr сам найдёт её в flatpickr.l10ns.
+         *
+         * Раньше здесь был блок, который делал
+         *     flatpickr.l10ns[lang] = window[lang].default
+         * а window.ru.default — это весь fp.l10ns (self-reference,
+         * см. exports.default = ru в ru.js), т.е. он перезаписывал
+         * flatpickr.l10ns.ru на весь flatpickr.l10ns и ломал локаль.
+         * Этот блок удалён.
+         */
 
         /* Поиск скрытого поля по суффиксу. baseName — то же, что в PHP $name. */
         function getField(k) {
@@ -58,6 +81,8 @@
          * dateFormat 'Y-m-d H:i' совпадает с тем, что мы рендерим в value="".
          * time_24hr — 24-часовой формат (в Cotonti время в 24ч).
          * allowInput — разрешить ручной ввод (для копипаста).
+         * locale — язык календаря; flatpickr.l10ns[lang] уже заполнен
+         *          самим l10n-файлом (см. комментарий выше).
          * onChange — ГЛАВНОЕ: при выборе даты обновляем скрытые поля.
          */
         var config = {
@@ -65,6 +90,7 @@
             enableTime: enableTime,
             time_24hr:  true,
             allowInput: true,
+            locale: lang,
             defaultDate: initDate,
             onChange: function (selectedDates) {
                 if (!selectedDates.length) {
